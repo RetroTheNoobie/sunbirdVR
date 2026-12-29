@@ -177,7 +177,9 @@ pub fn host_names(apk: &[u8], names: &[&str]) -> Result<Vec<Option<u16>>, Error>
    Ok(numbers)
 }
 
-fn is_dex(name: &str) -> bool {
+/// Whether an APK's entry `name` is one of its dex files.
+#[must_use]
+pub fn is_dex(name: &str) -> bool {
    name
       .strip_prefix("classes")
       .and_then(|rest| rest.strip_suffix(".dex"))
@@ -186,11 +188,25 @@ fn is_dex(name: &str) -> bool {
 
 /// The package, versionCode and text label in `apk`'s manifest.
 pub fn manifest_info(apk: &[u8]) -> Result<manifest::Info, Error> {
+   manifest::read(&manifest_bytes(apk)?)
+}
+
+fn manifest_bytes(apk: &[u8]) -> Result<Vec<u8>, Error> {
    let record = zip::read(apk)?
       .into_iter()
       .find(|record| record.name == "AndroidManifest.xml")
       .ok_or_else(|| Error::Manifest("no AndroidManifest.xml".into()))?;
-   manifest::read(&record.entry(apk).data()?)
+   Ok(record.entry(apk).data()?.into_owned())
+}
+
+/// Whether an APK whose entries are `names` carries Phoenix's guest library.
+pub fn has_guest<'a>(names: &(impl Iterator<Item = &'a str> + Clone)) -> bool {
+   host::library(names).is_some()
+}
+
+/// How `apk`'s manifest says it runs on Meta Quest.
+pub fn window(apk: &[u8]) -> Result<manifest::Window, Error> {
+   manifest::window(&manifest_bytes(apk)?)
 }
 
 /// Whether `apk` is signed with Sunbird's key, so an update this crate signs
@@ -380,6 +396,8 @@ pub struct Payload {
    pub runtime: Option<Runtime>,
    pub frida:   Option<Frida>,
    pub gate:    Gate,
+   /// Opens as a tablet-sized window on Meta Quest, for a merged APK.
+   pub headset: bool,
 }
 
 /// An Android package name, which also has to fit the 127 UTF-16 units of a
@@ -429,6 +447,7 @@ impl fmt::Display for PackageName {
 /// along, and the plugins are serialized once. Output borrows its libraries.
 pub struct Prepared {
    gate:      Gate,
+   headset:   bool,
    needed:    Option<&'static str>,
    libraries: Vec<Library>,
    bundle:    Option<Vec<u8>>,
@@ -488,6 +507,7 @@ impl Payload {
          runtime,
          frida,
          gate,
+         headset,
       } = self;
       if gate == Gate::Stock && (runtime.is_some() || frida.is_some()) {
          return Err(Error::Input(
@@ -501,6 +521,7 @@ impl Payload {
       else {
          return Ok(Prepared {
             gate,
+            headset,
             needed: frida.as_ref().map(|_| frida::GADGET),
             libraries: Vec::new(),
             bundle: None,
@@ -518,6 +539,7 @@ impl Payload {
       }
       Ok(Prepared {
          gate,
+         headset,
          needed: Some(LOADER),
          libraries,
          bundle: (!plugins.is_empty()).then(|| bundle(&plugins)).transpose()?,
@@ -860,10 +882,10 @@ fn patch_manifest(
    data: &[u8],
    package: &PackageName,
    label: Option<&str>,
-   gate: Gate,
+   prepared: &Prepared,
    log: &mut dyn FnMut(&str),
 ) -> Result<Vec<u8>, Error> {
-   let patched = manifest::patch(data, &package.0, label, gate)?;
+   let patched = manifest::patch(data, &package.0, label, prepared.gate)?;
    let mut line = format!(
       "manifest: removed {} split attribute(s), splits.required=false: {}",
       patched.removed, patched.flipped
@@ -878,6 +900,10 @@ fn patch_manifest(
       }
    }
    log(&line);
+   if prepared.headset {
+      log("manifest: opens as a window on Meta Quest");
+      return manifest::for_headset(&patched.data);
+   }
    Ok(patched.data)
 }
 
@@ -959,7 +985,7 @@ pub fn merge<'a>(
    for entry in base_entries {
       match entry.name.as_str() {
          "AndroidManifest.xml" => {
-            let patched = patch_manifest(&entry.data()?, package, label, prepared.gate, log)?;
+            let patched = patch_manifest(&entry.data()?, package, label, prepared, log)?;
             out.push(Entry::stored(entry.name, patched)?);
          },
          "resources.arsc" => {
@@ -1233,7 +1259,7 @@ where
       match record.name.as_str() {
          "AndroidManifest.xml" => {
             let patched =
-               patch_manifest(&record.contents(base_src)?, package, label, prepared.gate, log)?;
+               patch_manifest(&record.contents(base_src)?, package, label, prepared, log)?;
             stream.emit_entry(Entry::stored(record.name.clone(), patched)?)?;
          },
          "resources.arsc" => {

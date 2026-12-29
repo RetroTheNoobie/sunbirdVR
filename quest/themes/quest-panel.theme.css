@@ -1,0 +1,26 @@
+/**
+ * @name Quest Panel
+ * @author Sunbird
+ * @version 1.0.0
+ * @description Discord's Quest app colors, with the rail lifted to the darkest and the text held to the brightest shade Meta recommends in a headset.
+ */
+
+/* Meta's color guidance: nothing darker than #1a1a1a, nothing brighter than #dadada. */
+:root {
+  --bg-tertiary: #1a1a20;
+  --bg-secondary: #1b1b23;
+  --bg-primary: #1b1b23;
+  --bg-elevated: #25252d;
+  --background-base-lowest: #1a1a20;
+  --background-base-lower: #1b1b23;
+  --background-base-low: #1b1b23;
+  --background-surface-high: #25252d;
+  --background-surface-highest: #30303a;
+  --accent-color: #5865f2;
+  --text-normal: #dadada;
+  --text-strong: #dadada;
+  --text-subtle: #b9bac4;
+  --text-muted: #a9aab4;
+  --interactive-text-active: #dadada;
+  --ui-border-color: #34343f;
+}

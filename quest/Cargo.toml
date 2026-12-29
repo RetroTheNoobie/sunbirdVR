@@ -1,0 +1,23 @@
+# Its own workspace, like plugins/, so building it needs none of the runtime's dependencies.
+[workspace]
+
+[package]
+name = "sunbird-quest"
+description = "Patches Discord's Android APK into a Sunbird app for Meta Quest"
+edition = "2024"
+license = "EUPL-1.2"
+version = "0.1.0"
+
+[dependencies]
+crc32fast  = "1"
+memchr     = "2"
+misstep    = { features = [ "panic-hook", "pretty" ], version = "0.4.1" }
+patcher    = { path = "../crates/patcher" }
+serde      = { features = [ "derive" ], version = "1" }
+serde_json = "1"
+
+[dev-dependencies]
+phoenix-themes = { path = "../crates/themes" }
+
+[profile.release]
+strip = true

@@ -333,6 +333,17 @@ fn installed_icon() -> Option<Icon> {
    })
 }
 
+/// Whether the installed APK opens as a Quest window, so the update does too.
+fn installed_for_headset() -> bool {
+   let window = crate::host::base_apk()
+      .map_err(|err| err.to_string())
+      .and_then(|base| {
+         let map = crate::host::Map::open(&base).map_err(|err| format!("{base}: {err}"))?;
+         patcher::window(map.bytes()).map_err(|err| err.to_string())
+      });
+   window.is_ok_and(|window| window.devices.is_some())
+}
+
 /// Starts the update the page offers, unless one runs. One already handed to
 /// the installer opens it again.
 pub fn start(selected: Option<u32>) {
@@ -486,6 +497,7 @@ fn update(build: &Build) -> Result<(), String> {
       runtime: Some(Runtime { libraries, plugins: BTreeMap::new() }),
       frida:   None,
       gate:    Gate::Open,
+      headset: installed_for_headset(),
    }
    .prepare()
    .map_err(|err| err.to_string())?;

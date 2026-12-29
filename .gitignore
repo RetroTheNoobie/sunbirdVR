@@ -100,6 +100,19 @@
 !plugins/*/src/**/*.ts
 !plugins/tsconfig.json
 
+!quest/
+!quest/*.md
+!quest/Cargo.lock
+!quest/Cargo.toml
+!quest/src/
+!quest/src/*.rs
+!quest/stand-in/
+!quest/stand-in/*
+!quest/tests/
+!quest/tests/*.rs
+!quest/themes/
+!quest/themes/*.theme.css
+
 !scripts/
 !scripts/*.nu
 !scripts/*.ps1

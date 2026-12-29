@@ -6,8 +6,10 @@
 //! Writes the signed splits to `<dir>`, for `adb install-multiple <dir>/*.apk`.
 //! With `--merge`, `--out` names one APK merged from the splits instead, which
 //! `--package` and `--label` install next to Discord and `--icon` gives a PNG
-//! as its launcher icon. Without `--loader` only the access patches go in, and
-//! `--stock` leaves those out too: Discord as it ships, merged and signed.
+//! as its launcher icon. `--headset` makes it open as a tablet-sized window on
+//! Meta Quest (`quest/README.md`). Without `--loader` only the access patches
+//! go in, and `--stock` leaves those out too: Discord as it ships, merged and
+//! signed.
 //!
 //! `patcher --swap --loader <libphoenix.so> --out <file.apk> <patched.apk>`
 //! replaces the loader in an APK this patcher merged, such as the one installed
@@ -54,20 +56,25 @@ use patcher::{
    Runtime,
 };
 
-const USAGE: &str = "usage: patcher --out <dir or file.apk> [--merge [--package <name>] [--label \
-                     <name>] [--icon <image.png>]] [--stock | --loader <libphoenix.so> [--lib \
-                     [<name>=]<extra.so>]... [--plugin <name.js|name.wasm>]...] [--frida \
-                     <gadget.so[.gz]> --frida-bootstrap <bootstrap.js> [--frida-script \
-                     <x.js>]...] <split.apk>...\n       patcher --swap --loader <libphoenix.so> \
-                     --out <file.apk> <patched.apk>\n       patcher --check-host <base.apk>";
+const USAGE: &str =
+   "usage: patcher --out <dir or file.apk> [--merge [--package <name>] [--label <name>] [--icon \
+    <image.png>] [--headset]] [--stock | --loader <libphoenix.so> [--lib [<name>=]<extra.so>]... \
+    [--plugin <name.js|name.wasm>]...] [--frida <gadget.so[.gz]> --frida-bootstrap <bootstrap.js> \
+    [--frida-script <x.js>]...] <split.apk>...\n       patcher --swap --loader <libphoenix.so> \
+    --out <file.apk> <patched.apk>\n       patcher --check-host <base.apk>";
 
 #[derive(Default)]
+#[expect(
+   clippy::struct_excessive_bools,
+   reason = "each is a command line switch"
+)]
 struct Args {
    out:       Option<PathBuf>,
    merge:     bool,
    swap:      bool,
    check:     bool,
    gate:      Gate,
+   headset:   bool,
    package:   Option<String>,
    label:     Option<String>,
    icon:      Option<PathBuf>,
@@ -92,6 +99,7 @@ impl Args {
             Some("--swap") => parsed.swap = true,
             Some("--check-host") => parsed.check = true,
             Some("--stock") => parsed.gate = Gate::Stock,
+            Some("--headset") => parsed.headset = true,
             Some("--package") => parsed.package = Some(text(value()?)?),
             Some("--label") => parsed.label = Some(text(value()?)?),
             Some("--icon") => parsed.icon = Some(value()?),
@@ -115,8 +123,11 @@ impl Args {
       ensure!(!parsed.apks.is_empty() && parsed.out.is_some(), "{USAGE}");
       ensure!(
          parsed.merge
-            || (parsed.package.is_none() && parsed.label.is_none() && parsed.icon.is_none()),
-         "--package, --label and --icon need --merge"
+            || (parsed.package.is_none()
+               && parsed.label.is_none()
+               && parsed.icon.is_none()
+               && !parsed.headset),
+         "--package, --label, --icon and --headset need --merge"
       );
       ensure!(
          !parsed.swap || (parsed.loader.is_some() && parsed.apks.len() == 1 && !parsed.merge),
@@ -177,6 +188,7 @@ impl Args {
          runtime,
          frida,
          gate: self.gate,
+         headset: self.headset,
       })
    }
 }

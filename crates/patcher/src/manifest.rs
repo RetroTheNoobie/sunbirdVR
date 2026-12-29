@@ -6,9 +6,17 @@
 //! permissions and task affinities so it installs next to the original, and
 //! class names stay.
 
+mod headset;
+
 use std::collections::{
    HashMap,
    HashSet,
+};
+
+pub use headset::{
+   Window,
+   patch as for_headset,
+   read as window,
 };
 
 use crate::{

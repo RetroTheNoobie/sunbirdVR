@@ -255,6 +255,7 @@ impl Build {
          runtime,
          frida: self.frida.take(),
          gate: self.gate,
+         headset: false,
       };
       let mut prepared = payload.prepare()?;
       prepared.select_plugins(&self.selected)?;
