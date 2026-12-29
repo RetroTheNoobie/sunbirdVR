@@ -14,8 +14,6 @@ was tested and what was not.
 
 - A Quest and a USB-C cable that carries data
 - A Windows, macOS or Linux computer
-- An Android phone with Discord Alpha on it, to copy Discord from
-  ([how to join Alpha](https://support.discord.com/hc/en-us/articles/360035675191))
 
 ## 1. Turn on developer mode
 
@@ -31,8 +29,8 @@ limits on the account or its suspension.
 ## The easy way: the installer
 
 Turn on developer mode (step 1), then open `Sunbird-Quest-Installer.exe` and
-press **Start**. It says when to plug in the phone and the headset, and does
-steps 2 to 5 itself. It isn't signed, so Windows may warn about it: **More
+press **Start**. It downloads Discord, says when to plug in the headset, and
+does steps 2 to 5 itself. It isn't signed, so Windows may warn about it: **More
 info**, then **Run anyway**.
 
 To make the installer from this repository (on macOS and Linux too):
@@ -61,7 +59,19 @@ Install Rust from <https://rustup.rs>, then in this repository run:
 cargo install --locked --path quest
 ```
 
-## 4. Build the app from your phone's Discord
+## 4. Build the app
+
+```sh
+sunbird-quest build --download
+```
+
+This downloads the Discord Alpha that Sunbird was last tested on from
+`tracker.vendetta.rocks`, the mirror Sunbird's own site uses. Discord doesn't
+run it, so a file is only used when it is on Sunbird's list and Discord signed
+it. The command then adds Sunbird's runtime and writes `sunbird-quest.apk`.
+
+To copy Discord from an Android phone with
+[Discord Alpha](https://support.discord.com/hc/en-us/articles/360035675191) instead:
 
 1. On the phone, turn on USB debugging (**Settings** → **About phone**, tap
    **Build number** seven times, then **Developer options** → **USB debugging**).
@@ -72,11 +82,9 @@ cargo install --locked --path quest
 sunbird-quest build --from-device
 ```
 
-It downloads Sunbird's runtime and writes `sunbird-quest.apk`.
-
 ## 5. Put it on the headset
 
-1. Unplug the phone and plug in the headset.
+1. Unplug any phone and plug in the headset.
 2. Put the headset on and choose **Allow** when it asks about USB debugging.
 3. Run:
 

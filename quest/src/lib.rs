@@ -4,7 +4,7 @@
 pub mod adb;
 pub mod inspect;
 pub mod setup;
-mod site;
+pub mod site;
 
 use std::{
    collections::BTreeMap,

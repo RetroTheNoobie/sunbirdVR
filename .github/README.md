@@ -13,7 +13,7 @@ Discord with plugins and themes, as a window on your Meta Quest.
 
 </div>
 
-SunbirdVR takes the Discord from your own Android phone, adds [Sunbird](https://github.com/sunbird-tools/sunbird) to it, and puts it on your headset. It opens as a tablet-sized window that you can resize, and installs beside Discord's own Quest app.
+SunbirdVR takes Discord Alpha, adds [Sunbird](https://github.com/sunbird-tools/sunbird) to it, and puts it on your headset. It opens as a tablet-sized window that you can resize, and installs beside Discord's own Quest app.
 
 > [!WARNING]
 > This is experimental and has not been tried on a real headset yet. It is an unofficial mod, not made or approved by Discord or Meta. Modded clients are against Discord's terms, so use it at your own risk.
@@ -28,17 +28,17 @@ SunbirdVR takes the Discord from your own Android phone, adds [Sunbird](https://
 ## What you need
 
 - A Quest 3, 3S, Pro or 2 with [developer mode](../quest/README.md#1-turn-on-developer-mode) on
-- An Android phone with [Discord Alpha](https://support.discord.com/hc/en-us/articles/360035675191)
 - A computer and a USB-C cable that carries data
 
 ## Install
 
 1. Open the installer and press **Start**.
-2. Plug in your phone when it asks, and tap **Allow**.
-3. Plug in your Quest when it asks, and pick **Allow** in the headset.
-4. Put on the headset and sign in on Discord's own screen.
+2. Plug in your Quest when it asks, and pick **Allow** in the headset.
+3. Put on the headset and sign in on Discord's own screen.
 
-![The installer's screens: phone, build, headset, install and done](assets/quest-installer.png)
+The installer downloads Discord Alpha from the mirror Sunbird uses, which Discord doesn't run, and only accepts files that Discord signed. It can also copy Discord from an Android phone.
+
+![The installer's screens: start, download, headset and done](assets/quest-installer.png)
 
 [Build the installer](../quest/README.md#the-easy-way-the-installer) yourself, or [do each step by hand](../quest/README.md).
 

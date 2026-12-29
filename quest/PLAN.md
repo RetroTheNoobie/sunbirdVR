@@ -108,9 +108,12 @@ manifest that already names headsets is left as Discord wrote it.
 
 ## What was tested
 
-No Discord APK was used: Discord does not offer one for download, and copies
-from other sites were left alone. `quest/stand-in/` holds a small fake instead,
-with the few things in Discord's app that the patcher looks for.
+Discord does not offer its APK for download. `quest/stand-in/` holds a small
+fake with the few things in Discord's app that the patcher looks for, and the
+real one comes from the mirror Sunbird uses.
+
+- Discord 360.8 Alpha (360208) downloaded, passed the signature check, had
+  Phoenix inside, and patched without a miss. That app has not been started.
 
 - The fake goes in as splits or as one file, and Android's own tools accept the
   result: signature, alignment, manifest and arm64 libraries.
@@ -124,7 +127,7 @@ with the few things in Discord's app that the patcher looks for.
 - The theme was painted into Phoenix's color tables for all four of its base
   themes and stays inside Meta's limits.
 
-Horizon OS is not plain Android, and the fake is not Discord. That leaves:
+Horizon OS is not plain Android, and only the fake has been started. That leaves:
 
 ## What only a headset can settle
 

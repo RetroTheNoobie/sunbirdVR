@@ -44,6 +44,7 @@ use sunbird_quest::{
    setup::{
       self,
       Event,
+      From,
       Stage,
    },
 };
@@ -61,7 +62,7 @@ const SUN: Color32 = Color32::from_rgb(0xF2, 0xB0, 0x4E);
 const GOOD: Color32 = Color32::from_rgb(0x5F, 0xC9, 0x8B);
 const BAD: Color32 = Color32::from_rgb(0xF0, 0x7A, 0x7A);
 
-const STEPS: [&str; 4] = ["Phone", "Build", "Headset", "Install"];
+const STEPS: [&str; 4] = ["Discord", "Build", "Headset", "Install"];
 /// How long a cable gets before the tips for one that isn't seen.
 const PATIENCE: Duration = Duration::from_secs(20);
 
@@ -98,6 +99,7 @@ struct Installer {
 const fn place(stage: &Stage) -> (usize, f32, f32) {
    match stage {
       Stage::Tools => (0, 0.02, 0.1),
+      Stage::Download => (0, 0.1, 0.5),
       Stage::Phone(_) => (0, 0.1, 0.1),
       Stage::Build => (1, 0.15, 0.7),
       Stage::Headset(_) => (2, 0.7, 0.7),
@@ -138,7 +140,7 @@ impl Installer {
       }
    }
 
-   fn start(&mut self, context: &egui::Context) {
+   fn start(&mut self, from: From, context: &egui::Context) {
       let (outbox, inbox) = mpsc::channel();
       self.inbox = Some(inbox);
       self.log.clear();
@@ -151,7 +153,7 @@ impl Installer {
             let _ = outbox.send(message);
             context.request_repaint();
          };
-         let finished = setup::run(&mut |event| {
+         let finished = setup::run(from, &mut |event| {
             send(match event {
                Event::Stage(stage) => Message::Stage(stage),
                Event::Detail(line) => Message::Detail(line.to_owned()),
@@ -210,11 +212,19 @@ impl Installer {
                ui.label("Fetching Google's tool for talking to phones and headsets.");
                busy(ui, "Downloading...");
             },
+            Stage::Download => {
+               title(ui, "Downloading Discord");
+               ui.label("Getting Discord Alpha and checking that Discord signed it.");
+               ui.label("You can plug in your Quest already.");
+               busy(
+                  ui,
+                  self.log.last().map_or("Starting...", |line| line.trim()),
+               );
+            },
             Stage::Phone(sight) => phone(ui, sight, slow),
             Stage::Build => {
                title(ui, "Building your app");
-               ui.label("Copying Discord from your phone and adding Sunbird to it.");
-               ui.label("Keep the phone plugged in.");
+               ui.label("Adding Sunbird to Discord. Leave everything plugged in.");
                busy(ui, "This can take a few minutes...");
             },
             Stage::Headset(sight) => headset(ui, sight, slow),
@@ -317,6 +327,17 @@ fn main_button(ui: &mut Ui, text: &str) -> bool {
    .clicked()
 }
 
+/// The way that needs no phone, and above it the one for when the mirror fails.
+fn choices(ui: &mut Ui, text: &str) -> Option<From> {
+   ui.spacing_mut().item_spacing.y = 10.0;
+   if main_button(ui, text) {
+      return Some(From::Mirror);
+   }
+   ui.link("Use the Discord on an Android phone instead")
+      .clicked()
+      .then_some(From::Phone)
+}
+
 /// The four steps as dots on a line, those before `current` ticked.
 fn steps(ui: &mut Ui, current: usize) {
    let (area, _) = ui.allocate_exact_size(vec2(ui.available_width(), 50.0), Sense::hover());
@@ -370,11 +391,13 @@ fn steps(ui: &mut Ui, current: usize) {
 fn phone(ui: &mut Ui, sight: &Sight, slow: bool) {
    title(ui, "Plug in your phone");
    numbered(ui, &[
-      "On the phone, open Settings, then About phone. Tap Build number seven times.",
+      "Get Discord Alpha on an Android phone. Open its Settings, then About phone. Tap Build \
+       number seven times.",
       "Go back and open Developer options (often under System). Turn on USB debugging.",
       "Connect the phone to this computer with the cable.",
       "Tap Allow when the phone asks.",
    ]);
+   ui.hyperlink_to("How to get Discord Alpha", ALPHA);
    match sight {
       Sight::NotAllowed => busy(ui, "Found it. Now tap Allow on the phone's screen."),
       Sight::Other => busy(ui, "That's the headset. Plug in the phone first."),
@@ -439,20 +462,20 @@ fn done(ui: &mut Ui, opened: bool) {
 
 fn welcome(ui: &mut Ui) {
    title(ui, "Discord with Sunbird, on your Quest");
-   ui.label(
-      "You only do this once. It takes your own Discord from your phone and puts it on the \
-       headset. Have these ready:",
-   );
+   ui.label("You only do this once. Have these ready:");
    ui.add_space(4.0);
    numbered(ui, &[
-      "An Android phone with Discord Alpha on it",
       "Your Quest, with developer mode on",
       "A USB-C cable that can carry data",
    ]);
    ui.add_space(4.0);
-   ui.hyperlink_to("How to get Discord Alpha", ALPHA);
    ui.hyperlink_to("How to turn on developer mode", DEVELOPER_MODE);
    ui.add_space(4.0);
+   small(
+      ui,
+      "Start downloads Discord Alpha from tracker.vendetta.rocks, the mirror Sunbird uses. It \
+       isn't run by Discord, so the installer only accepts files that Discord signed.",
+   );
    small(
       ui,
       "Modded Discord apps are against Discord's terms, and Meta can limit accounts that use \
@@ -467,9 +490,6 @@ fn failed(ui: &mut Ui, why: &str) {
       ui.label(why);
    });
    ui.add_space(8.0);
-   if why.contains("no Phoenix") || why.contains("no Discord") {
-      ui.hyperlink_to("How to get Discord Alpha", ALPHA);
-   }
    small(
       ui,
       "Check the cable and try again. If it keeps failing, send the details to whoever gave you \
@@ -488,12 +508,12 @@ impl eframe::App for Installer {
       egui::CentralPanel::default().frame(frame).show(ui, |ui| {
          self.header(ui);
          ui.add_space(24.0);
-         let mut start = false;
+         let mut start = None;
          match &self.screen {
             Screen::Welcome => {
                card(ui, welcome);
                ui.with_layout(Layout::bottom_up(Align::Center), |ui| {
-                  start = main_button(ui, "Start");
+                  start = choices(ui, "Start");
                });
             },
             Screen::Working(stage) => {
@@ -515,12 +535,12 @@ impl eframe::App for Installer {
                   ui.ctx().copy_text(self.log.join("\n"));
                }
                ui.with_layout(Layout::bottom_up(Align::Center), |ui| {
-                  start = main_button(ui, "Try again");
+                  start = choices(ui, "Try again");
                });
             },
          }
-         if start {
-            self.start(ui.ctx());
+         if let Some(from) = start {
+            self.start(from, ui.ctx());
          }
       });
    }

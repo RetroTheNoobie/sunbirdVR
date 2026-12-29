@@ -19,9 +19,11 @@ use sunbird_quest::{
    build,
    inspect::Inspection,
    read,
+   site,
 };
 
 const USAGE: &str = "\
+sunbird-quest build --download [options]        download Discord Alpha and patch it
 sunbird-quest build --from-device [options]     patch the Discord on the plugged-in phone or \
                      headset
 sunbird-quest build [options] <split.apk>...    patch Discord APK files you already have
@@ -39,6 +41,7 @@ options for build:
 
 #[derive(Debug, Default)]
 struct Args {
+   download:    bool,
    from_device: bool,
    apks:        Vec<PathBuf>,
    options:     Options,
@@ -55,6 +58,7 @@ impl Args {
                .with_context(|| format!("{arg} needs a value\n\n{USAGE}"))
          };
          match arg.as_str() {
+            "--download" => parsed.download = true,
             "--from-device" => parsed.from_device = true,
             "--out" => parsed.options.out = value()?.into(),
             "--name" => parsed.options.name = value()?,
@@ -67,8 +71,12 @@ impl Args {
          }
       }
       ensure!(
-         parsed.from_device == parsed.apks.is_empty(),
-         "give either --from-device or Discord's APK files\n\n{USAGE}"
+         [parsed.download, parsed.from_device, !parsed.apks.is_empty()]
+            .into_iter()
+            .filter(|&given| given)
+            .count()
+            == 1,
+         "give one of --download, --from-device or Discord's APK files\n\n{USAGE}"
       );
       ensure!(
          loader.is_some() == probe.is_some(),
@@ -79,6 +87,9 @@ impl Args {
    }
 
    fn read_apks(&self) -> misstep::Result<Vec<Vec<u8>>> {
+      if self.download {
+         return site::discord(&mut say);
+      }
       if self.from_device {
          return Adb::default().pull_discord(&mut say);
       }
@@ -136,6 +147,8 @@ mod tests {
       assert_eq!(files.options.name, "Quest");
       assert!(parse(&[]).is_err());
       assert!(parse(&["--from-device", "base.apk"]).is_err());
+      assert!(parse(&["--download"]).unwrap().download);
+      assert!(parse(&["--download", "--from-device"]).is_err());
    }
 
    #[test]

@@ -20,13 +20,22 @@ use crate::{
       Sight,
    },
    build,
+   site,
 };
 
 const LOOK_AGAIN: Duration = Duration::from_secs(1);
 
+/// Where Discord comes from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum From {
+   Mirror,
+   Phone,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Stage {
    Tools,
+   Download,
    Phone(Sight),
    Build,
    Headset(Sight),
@@ -58,11 +67,11 @@ impl Drop for Workspace {
    }
 }
 
-pub fn run(tell: &mut dyn FnMut(Event<'_>)) -> misstep::Result<()> {
+pub fn run(from: From, tell: &mut dyn FnMut(Event<'_>)) -> misstep::Result<()> {
    tell(Event::Stage(Stage::Tools));
    let workspace = Workspace::new()?;
    let adb = Adb::find_or_download(&workspace.0)?;
-   let installed = install(&adb, &workspace, tell);
+   let installed = install(from, &adb, &workspace, tell);
    if adb.is_inside(&workspace.0) {
       adb.stop();
    }
@@ -71,18 +80,28 @@ pub fn run(tell: &mut dyn FnMut(Event<'_>)) -> misstep::Result<()> {
 }
 
 fn install(
+   from: From,
    adb: &Adb,
    workspace: &Workspace,
    tell: &mut dyn FnMut(Event<'_>),
 ) -> misstep::Result<bool> {
-   let phone = wait(adb, false, Stage::Phone, tell)?;
+   let apks = match from {
+      From::Mirror => {
+         tell(Event::Stage(Stage::Download));
+         site::discord(&mut |line| tell(Event::Detail(line)))?
+      },
+      From::Phone => {
+         let phone = wait(adb, false, Stage::Phone, tell)?;
+         tell(Event::Stage(Stage::Build));
+         phone.pull_discord(&mut |line| tell(Event::Detail(line)))?
+      },
+   };
    tell(Event::Stage(Stage::Build));
    let options = Options {
       out: workspace.0.join("sunbird-quest.apk"),
       ..Options::default()
    };
-   let say = &mut |line: &str| tell(Event::Detail(line));
-   build(phone.pull_discord(say)?, &options, say)?;
+   build(apks, &options, &mut |line| tell(Event::Detail(line)))?;
 
    let headset = wait(adb, true, Stage::Headset, tell)?;
    tell(Event::Stage(Stage::Install));

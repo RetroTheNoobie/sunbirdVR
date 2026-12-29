@@ -215,6 +215,11 @@ pub fn signed_by_sunbird(apk: &[u8]) -> Result<bool, Error> {
    sign::by_phoenix(apk)
 }
 
+/// Whether the key of the certificate with this SHA-256 signed all of `apk`.
+pub fn signed_by(apk: &[u8], certificate: &[u8; 32]) -> Result<bool, Error> {
+   sign::by(apk, certificate)
+}
+
 /// The launcher icon `apk` was merged with, so an update can draw it again.
 pub fn icon(apk: &[u8]) -> Result<Option<Icon>, Error> {
    zip::read(apk)?
