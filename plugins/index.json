@@ -1,0 +1,733 @@
+[
+  {
+    "name": "active-account-badge",
+    "description": "Show only the active account on the Windows taskbar badge. Other accounts stay connected and keep their unread messages.",
+    "version": "0.1.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "always-expand-roles",
+    "description": "Always expands the role list in profile popouts (Desktop)",
+    "version": "1.0.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "always-super",
+    "description": "Sends every reaction you add as a super reaction",
+    "version": "1.0.1",
+    "format": "wasm"
+  },
+  {
+    "name": "anonymise-file-names",
+    "description": "Anonymises filenames of uploaded attachments while keeping their extensions",
+    "version": "1.2.0",
+    "format": "wasm"
+  },
+  {
+    "name": "audio-spectrum",
+    "description": "Show a live spectrum, waveform or both on playing voice messages",
+    "version": "0.1.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "better-folders",
+    "description": "Shows open folders in a sidebar, opens or closes them as you switch servers, and offers plain or custom folder icons (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "better-youtube-embeds",
+    "description": "Blocks ads in YouTube embeds. Also retries blocked videos on desktop",
+    "version": "1.1.0",
+    "platform": [
+      "android",
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "bigger-stream-preview",
+    "description": "Opens the preview of someone's stream full size from the menu on them (Desktop)",
+    "version": "1.0.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "block-keywords",
+    "description": "Hides messages containing words or patterns you choose",
+    "version": "1.0.5",
+    "format": "wasm"
+  },
+  {
+    "name": "blur-nsfw",
+    "description": "Blurs images, videos, and GIFs in NSFW channels until clicked",
+    "version": "0.3.1",
+    "format": "wasm"
+  },
+  {
+    "name": "call-timer",
+    "description": "Shows elapsed time under the voice channel name (Desktop)",
+    "version": "0.4.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "character-counter",
+    "description": "Always shows the message box's character count as used/limit (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64",
+      "macos-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "clear-urls",
+    "description": "Removes tracking parameters from links you send and receive",
+    "version": "0.4.1",
+    "format": "wasm"
+  },
+  {
+    "name": "clip-upload",
+    "description": "Sends an MP4 of up to 25 MiB as a Discord clip with /clip, opening a file picker when run (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "collapse-channels",
+    "description": "Collapses the channel list to the server rail and brings it back, from a header button or a shortcut",
+    "version": "0.2.1",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "copy-user-urls",
+    "description": "Adds Copy User URL to user and message menus",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "ctrl-enter-send",
+    "description": "Enter starts a new line and Ctrl+Enter sends (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "cursor-screenshare",
+    "description": "Switches a running screen share to the display under your cursor (Windows x86-64)",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "warning": "Moving the cursor to another display can share everything on it.",
+    "format": "wasm"
+  },
+  {
+    "name": "custom-idle",
+    "description": "Sets how long Discord waits without input before setting you idle, or never (Windows)",
+    "version": "0.1.0",
+    "platform": [
+      "windows"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "custom-sounds",
+    "description": "Silences or replaces individual Discord sounds. Restart Discord to change a sound that already played (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "custom-timestamps",
+    "description": "Writes message times your own way, with seconds, on messages drawn after a change (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "dearrow",
+    "description": "Replaces YouTube titles and thumbnails in embeds using DeArrow",
+    "version": "0.3.1",
+    "format": "wasm"
+  },
+  {
+    "name": "desktop-themes",
+    "description": "Live .theme.css themes on Desktop Phoenix",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "disable-call-idle",
+    "description": "Stops Discord from leaving a DM call after 3 minutes alone and from moving or disconnecting idle members for server AFK (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "double-click-voice-channel",
+    "description": "Requires double-clicking a voice channel to join it instead of a single click",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "edit-users",
+    "description": "Gives people a name only you see, from the menu on them or /editname",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "emoji-spam",
+    "description": "Reacts to a message with a series of emojis, or spells a word in letter emojis",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "fake-profile-themes",
+    "description": "Shows custom profile theme colors encoded in invisible 3y3 text in a bio",
+    "version": "1.0.0",
+    "platform": [
+      "android",
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "favorite-anything",
+    "description": "Adds the GIF favorite star to images, image links and videos (Windows, x86-64 Linux, Android and iOS media viewer)",
+    "version": "0.4.2",
+    "platform": [
+      "android",
+      "ios",
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "fix-embeds",
+    "description": "Rewrites X/Twitter, Instagram, TikTok, and custom links for working embeds",
+    "version": "1.4.3",
+    "format": "wasm"
+  },
+  {
+    "name": "font-changer",
+    "description": "Change Discord's fonts on desktop or import a font on Android",
+    "version": "0.2.1",
+    "platform": [
+      "android",
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "game-activity-toggle",
+    "description": "Adds a game activity button next to Mute button (Desktop)",
+    "version": "1.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "gif-links",
+    "description": "Shows the GIFs you send without their address, as the picture alone or with a short name",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "gif-names",
+    "description": "Names your GIFs so :name: in a message sends them, with a library of every name",
+    "version": "1.0.1",
+    "format": "wasm"
+  },
+  {
+    "name": "gif-paste",
+    "description": "Puts a GIF chosen in the picker into the message box instead of sending it (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "gif-shuffle",
+    "description": "Adds a button to the GIF picker that sends a random favorite GIF",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "global-badges",
+    "description": "Shows user badges from other Discord client mods on profiles",
+    "version": "0.5.8",
+    "warning": "Fetches badges from Equibadges (badges.equicord.org)",
+    "format": "wasm"
+  },
+  {
+    "name": "hide-composer-buttons",
+    "description": "Hides extra buttons in the message bar (Gift, Voice Message, etc.)",
+    "version": "1.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "hide-media",
+    "description": "Hides attachments, link previews and stickers until you show them",
+    "version": "1.0.9",
+    "format": "wasm"
+  },
+  {
+    "name": "horizontal-server-list",
+    "description": "Shows the server list in a row across the top or bottom of the window",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "ignore-calls",
+    "description": "Silences incoming calls from people or DMs you pick, or every call",
+    "version": "0.2.0",
+    "format": "wasm"
+  },
+  {
+    "name": "image-zoom",
+    "description": "Hold the left mouse button over an image or GIF in the media viewer. Scroll to zoom, or hold Shift and scroll to resize the lens.",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "magnet-links",
+    "description": "Adds clickable links below messages containing magnet URIs",
+    "version": "0.1.1",
+    "format": "wasm"
+  },
+  {
+    "name": "member-count",
+    "description": "Shows how many members a server has, and how many are online, in its tooltip in the server list",
+    "version": "1.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "message-latency",
+    "description": "Marks messages that took long to send with a clock in their header",
+    "version": "0.3.0",
+    "format": "wasm"
+  },
+  {
+    "name": "message-tags",
+    "description": "Saves text as tags that /name sends or a shortcut types, managed with /tags",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "middle-click-autoscroll",
+    "description": "Middle click to autoscroll: the list under the click scrolls toward the pointer until the next click, or until you let go after dragging (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "more-quick-reactions",
+    "description": "Shows more quick reactions in the message hover bar",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "native-titlebar",
+    "description": "Uses your system's titlebar and window frame in place of Discord's window buttons (Linux, applies after a restart)",
+    "version": "0.1.0",
+    "platform": [
+      "linux"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "new-guild-settings",
+    "description": "Automatically applies mute and notification settings when joining new servers",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-accidental-calls",
+    "description": "Hides the call buttons at the top of a DM, so a stray tap can't ring someone",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-ads",
+    "description": "Hides Nitro, Shop and Quests in the DM list and the Gift button in the message box",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-animations",
+    "description": "Turns off various Discord animations (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64",
+      "macos-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "no-blocked-messages",
+    "description": "Hides messages from blocked (and optionally ignored) users completely",
+    "version": "1.2.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-f1",
+    "description": "Stops F1 from opening Discord's help page (Desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "no-haptics",
+    "description": "Disables haptic feedback and vibration across the app",
+    "version": "0.2.0",
+    "platform": [
+      "mobile"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "no-pending-count",
+    "description": "Hides the badge counts of incoming friend requests and message requests (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "no-profile-themes",
+    "description": "Strips profile themes, effects, avatar decorations, and name styles",
+    "version": "0.3.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-reply-mention",
+    "description": "Your replies start without pinging the person you reply to. The @ switch over the message box turns the ping on for one reply",
+    "version": "0.3.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-telemetry",
+    "description": "Blocks Discord's analytics events and client metrics",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "no-unblock-to-jump",
+    "description": "Jumps to a blocked or ignored person's message without asking you to unblock them first",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "notification-volume",
+    "description": "Plays notification, call and other app sounds quieter",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "one-ping-per-dm",
+    "description": "Pings only for the first unread message of a DM, until you read it",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "pin-dms",
+    "description": "Pin private channels and group DMs into collapsible colored categories",
+    "version": "0.1.1",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "preview-message",
+    "description": "Adds a button that shows how the message you are typing will look, as your other plugins would send it",
+    "version": "1.0.1",
+    "format": "wasm"
+  },
+  {
+    "name": "questify",
+    "description": "Notifies you of new and finished quests, and hides the ones you don't want",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "quick-delete",
+    "description": "Deletes messages without asking to confirm",
+    "version": "2.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "quick-mention",
+    "description": "Adds Quick Mention to the message menu",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "read-all",
+    "description": "Adds a button under Home in the server list that marks every server as read (Desktop)",
+    "version": "1.3.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "reverse-image-search",
+    "description": "Searches the web for an image in a message, from the message menu",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "scroll-speed-fix",
+    "description": "Fixes slow mouse wheel scrolling in messages and DMs when Discord is zoomed in (Linux desktop)",
+    "version": "0.1.0",
+    "platform": [
+      "linux"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "send-and-forget",
+    "description": "Stays in the current channel after forwarding a message to one channel or DM (Desktop)",
+    "version": "0.2.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "send-timestamps",
+    "description": "Turns a time in backticks, like `13:37` or `1:37pm`, into a Discord timestamp when you send it",
+    "version": "1.0.1",
+    "format": "wasm"
+  },
+  {
+    "name": "server-list-indicators",
+    "description": "Shows online friend and server counts under Home in the desktop server list",
+    "version": "1.1.1",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "session-notifier",
+    "description": "Notifies you when your account signs in on a new device",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "shortcut-screenshare",
+    "description": "Starts, stops and switches a screen share from global shortcuts: a screen, a camera or the window in front (Windows x86-64)",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "show-me-your-name",
+    "description": "Shows people's usernames next to their nicknames and display names",
+    "version": "0.2.0",
+    "format": "wasm"
+  },
+  {
+    "name": "show-timeout-duration",
+    "description": "Shows how much longer a timeout lasts when hovering its icon",
+    "version": "0.3.0",
+    "format": "wasm"
+  },
+  {
+    "name": "silent-message-toggle",
+    "description": "Sends messages without notifying anyone, always or when they start with a prefix",
+    "version": "1.1.1",
+    "format": "wasm"
+  },
+  {
+    "name": "silent-typing",
+    "description": "Prevents Discord from sending typing indicators",
+    "version": "1.3.2",
+    "format": "wasm"
+  },
+  {
+    "name": "spoiler-mode",
+    "description": "Adds a toggle to automatically spoiler everything you send",
+    "version": "1.4.0",
+    "format": "wasm"
+  },
+  {
+    "name": "spotify-tweaks",
+    "description": "Keeps Spotify playing while you talk in voice, keeps its activity while you are idle, and can offer Listen Along without Premium",
+    "version": "0.3.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "stream-codec-selector",
+    "description": "Choose preferred video and audio codecs and a fallback video codec for streams",
+    "version": "1.1.2",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "taptap",
+    "description": "Double-tap a message to reply, or your own to edit",
+    "version": "1.2.0",
+    "format": "wasm"
+  },
+  {
+    "name": "text-replace",
+    "description": "Rewrites your outgoing messages by find and replace rules",
+    "version": "0.3.2",
+    "format": "wasm"
+  },
+  {
+    "name": "translate",
+    "description": "Translates messages from the message menu, or every message in selected servers and channels, using Kagi or Google",
+    "version": "0.4.0",
+    "format": "wasm"
+  },
+  {
+    "name": "typing-indicator",
+    "description": "Shows a typing icon at the end of a channel's row in the channel list while someone types in it (Desktop Phoenix on Windows)",
+    "version": "1.0.0",
+    "platform": [
+      "windows"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "unindent",
+    "description": "Removes shared leading indentation from fenced code blocks",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "unsuppress-embeds",
+    "description": "Suppresses or unsuppresses embeds on messages from the message menu",
+    "version": "1.0.0",
+    "format": "wasm"
+  },
+  {
+    "name": "valid-user",
+    "description": "Fixes mentions of people Phoenix hasn't loaded showing up as @unknown-user",
+    "version": "1.1.1",
+    "format": "wasm"
+  },
+  {
+    "name": "view-icons",
+    "description": "Lets you copy and save avatars opened in the media viewer (Desktop)",
+    "version": "1.1.0",
+    "platform": [
+      "desktop"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "view-raw",
+    "description": "View a message's raw text and JSON, or right-click its hover button to copy the text",
+    "version": "1.3.0",
+    "format": "wasm"
+  },
+  {
+    "name": "voice-indicator",
+    "description": "Shows a speaker icon next to the name of anyone in a voice channel you can see",
+    "version": "0.1.0",
+    "format": "wasm"
+  },
+  {
+    "name": "voice-message-button",
+    "description": "Puts Record Voice Message in the chat bar on Windows and Linux, where Discord keeps it in the + menu",
+    "version": "1.0.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  },
+  {
+    "name": "who-reacted",
+    "description": "Shows the avatars of who reacted inside each reaction",
+    "version": "0.1.0",
+    "platform": [
+      "windows-x86_64",
+      "linux-x86_64"
+    ],
+    "format": "wasm"
+  }
+]
