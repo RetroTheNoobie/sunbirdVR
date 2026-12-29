@@ -456,7 +456,11 @@ pub fn start() {
       // Reads the APK here, so the General page finds it read.
       crate::app_icon::installed();
       // Sunbird's banner first, since a banner replaces the one showing.
-      phoenix_runtime::update::check_and_notify();
+      if phoenix_runtime::update::FORK {
+         phoenix_runtime::update::check_and_apply_plugins();
+      } else {
+         phoenix_runtime::update::check_and_notify();
+      }
       crate::discord_update::check();
    });
    #[cfg(not(target_os = "android"))]

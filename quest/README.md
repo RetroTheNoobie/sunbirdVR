@@ -102,10 +102,30 @@ sunbird-quest build base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk 
 
 ## Updating and removing
 
-- Update Discord or Sunbird: do steps 4 and 5 again. You stay signed in.
-- Don't use the update button inside the app yet. Sunbird's released runtime
-  would bring back the phone-sized window.
+- The app checks this repository for updates each time it starts.
+  - Changed plugins install by themselves.
+  - A new Sunbird runtime shows a banner. Tap it, then **Install**. Android
+    does not let an app replace itself without that tap, and the first time it
+    also asks you to allow installs from Sunbird.
+- A new Discord: do steps 4 and 5 again. You stay signed in.
+- If a build says `this fork has no build yet`, the app follows Sunbird's own
+  site instead. Build again once the fork has one. Until then don't update
+  Discord inside the app, since that brings back the phone-sized window.
 - Remove it like any other app, from the headset's app library.
+
+## Adding your own features
+
+1. Turn on Actions once, in the repository's **Actions** tab on GitHub.
+2. Change something and push it to `main`:
+   - A feature that can be a plugin goes in `plugins/<name>/`. Raise its
+     `version`, or installed copies keep the old one. New plugins show up in
+     Sunbird's plugin catalog.
+   - Anything else goes in `crates/`, and reaches headsets as a runtime update.
+3. The `quest-updates` workflow builds it and puts it on the `quest-updates`
+   branch. Headsets pick it up the next time the app starts.
+
+Everyone with an app built from this repository gets what lands there, so
+treat pushing to `main` as releasing.
 
 ## When something goes wrong
 

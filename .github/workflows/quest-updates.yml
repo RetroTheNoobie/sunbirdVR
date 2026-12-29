@@ -1,0 +1,59 @@
+name: quest-updates
+# Builds what Quest apps made with this fork's sunbird-quest update from
+# (quest/updates.sh) and replaces the quest-updates branch with it, where
+# raw.githubusercontent.com serves it. Upstream has no such branch and no
+# apps that read one, so this runs on forks only.
+on:
+  push:
+    branches: [main]
+    paths:
+      - crates/**
+      - plugins/**
+      - wit/**
+      - Cargo.lock
+      - Cargo.toml
+      - quest/updates.sh
+      - web/tools/bundle-plugins.ts
+      - .github/workflows/quest-updates.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quest-updates
+  cancel-in-progress: true
+env:
+  NDK: 28.2.13676358
+jobs:
+  build:
+    if: github.repository != 'sunbird-tools/sunbird'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            .
+            plugins
+      # Ubuntu's wasm-opt is too old for the options plugin-pack passes.
+      - run: npm install --global binaryen@132.0.0
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" > /dev/null
+      - run: ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/$NDK" sh quest/updates.sh dist
+        env:
+          SUNBIRD_ASSETS: https://raw.githubusercontent.com/${{ github.repository }}/quest-updates/
+      - name: replace the quest-updates branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b quest-updates
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "quest: build of $GITHUB_SHA"
+          git -c "http.extraHeader=Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push -qf "https://github.com/$GITHUB_REPOSITORY" quest-updates

@@ -5,6 +5,11 @@ import android.os.Bundle;
 import android.widget.TextView;
 
 public final class StandIn extends Activity {
+   static {
+      // Pulls in the loader through libapp.so's patched dependency, as Discord does.
+      System.loadLibrary("app");
+   }
+
    @Override
    protected void onCreate(Bundle state) {
       super.onCreate(state);

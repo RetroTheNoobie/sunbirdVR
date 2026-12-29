@@ -13,7 +13,10 @@ use misstep::{
 };
 use serde::Deserialize;
 
-const ASSETS: &str = "https://assets.sunbird.tools/";
+/// What this fork builds (`quest/updates.sh`), then Sunbird's own site. An app
+/// updates from the one its loader came from.
+const FORK: &str = "https://raw.githubusercontent.com/RetroTheNoobie/sunbird/quest-updates/";
+const SUNBIRD: &str = "https://assets.sunbird.tools/";
 const LOADER: &str = "libphoenix-android-arm64.so";
 const PROBE: &str = "libshadowhook_nothing-arm64.so";
 
@@ -35,7 +38,7 @@ struct Android {
    version_name: String,
 }
 
-fn get(path: &str) -> misstep::Result<Vec<u8>> {
+fn get(site: &str, path: &str) -> misstep::Result<Vec<u8>> {
    let output = Command::new("curl")
       .args([
          "--fail",
@@ -45,7 +48,7 @@ fn get(path: &str) -> misstep::Result<Vec<u8>> {
          "--proto",
          "=https",
       ])
-      .arg(format!("{ASSETS}{path}"))
+      .arg(format!("{site}{path}"))
       .output()
       .context("curl did not start. Install curl and try again")?;
    ensure!(
@@ -59,24 +62,31 @@ fn get(path: &str) -> misstep::Result<Vec<u8>> {
 /// The loader and its probe, the loader checked against the site's list.
 pub fn runtime() -> misstep::Result<(Vec<u8>, Vec<u8>)> {
    println!("Downloading Sunbird's Android runtime...");
-   let version = serde_json::from_slice::<Version>(&get("version.json")?)
+   let (site, version) = if let Ok(version) = get(FORK, "version.json") {
+      (FORK, version)
+   } else {
+      println!("note: this fork has no build yet, so the app will update from Sunbird itself");
+      (SUNBIRD, get(SUNBIRD, "version.json")?)
+   };
+   let version = serde_json::from_slice::<Version>(&version)
       .context("Sunbird's version list is not readable")?;
    let expected = *version
       .loader_crcs
       .get(LOADER)
       .context("Sunbird's site lists no arm64 Android loader")?;
-   let loader = get(&format!("plugins/{LOADER}"))?;
+   let loader = get(site, &format!("plugins/{LOADER}"))?;
    ensure!(
       crc32fast::hash(&loader) == expected,
       "the downloaded Sunbird runtime is damaged, try again"
    );
    println!("  Sunbird {}", version.loader);
-   Ok((loader, get(&format!("plugins/{PROBE}"))?))
+   Ok((loader, get(site, &format!("plugins/{PROBE}"))?))
 }
 
 /// Says when this Discord is not the Android build Sunbird was last tested on.
 pub fn warn_untested(version_code: u32) {
-   let builds = get("discord.json").and_then(|bytes| Ok(serde_json::from_slice::<Builds>(&bytes)?));
+   let builds =
+      get(SUNBIRD, "discord.json").and_then(|bytes| Ok(serde_json::from_slice::<Builds>(&bytes)?));
    match builds {
       Ok(Builds { android }) if android.version_code != version_code => {
          println!(

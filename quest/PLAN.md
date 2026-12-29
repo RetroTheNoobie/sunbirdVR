@@ -84,8 +84,11 @@ manifest that already names headsets is left as Discord wrote it.
   when a keyboard or controller connects.
 - `crates/runtime-mobile/src/discord_update.rs`: a Discord update made inside
   the app keeps that window. This only works in a runtime built from this
-  repository. The released runtime, which `sunbird-quest` downloads, does not
-  have it yet, so update by building again.
+  repository, not in Sunbird's released one.
+- Updates come from this fork. `quest/updates.sh` builds the runtime with
+  `SUNBIRD_ASSETS` set to the fork's `quest-updates` branch, so Sunbird's
+  existing updater, with its checksum checks, reads that instead of Sunbird's
+  site. Plugins then update without a tap, as they do on desktop.
 - `quest/`: the `sunbird-quest` tool and the Quest Panel theme, which is
   Discord's Quest colors moved inside Meta's limits.
 
@@ -97,9 +100,26 @@ manifest that already names headsets is left as Discord wrote it.
 | Tap, scroll, Back, typing | Horizon OS turns them into Android input, nothing to add |
 | Going back with hands only | Discord's on-screen back arrow, there is no gesture |
 | Notifications while Discord is closed | Not expected, Discord's phone app gets them through Google |
-| Updating inside the app | Untested, and see above. Build again instead |
+| Updating inside the app | Same code, untested on Quest, where Meta may treat installs from an app differently |
 | Tablet layout at 1024 x 768 dp | Expected from Discord's phone and tablet app, untested |
 | Streaming the headset view, avatar video | Not part of Discord's phone app |
+
+## What was tested
+
+No Discord APK was used: Discord does not offer one for download, and copies
+from other sites were left alone. `quest/stand-in/` holds a small fake instead,
+with the few things in Discord's app that the patcher looks for.
+
+- The fake goes in as splits or as one file, and Android's own tools accept the
+  result: signature, alignment, manifest and arm64 libraries.
+- On an Android 14 emulator it installed, started, and opened as a 1024 x 768 dp
+  window in freeform mode. Sunbird's released runtime loaded inside it, then
+  stopped because the fake has no Discord to hook.
+- The runtime change compiles for arm64 Android. It has not run.
+- The theme was painted into Phoenix's color tables for all four of its base
+  themes and stays inside Meta's limits.
+
+Horizon OS is not plain Android, and the fake is not Discord. That leaves:
 
 ## What only a headset can settle
 

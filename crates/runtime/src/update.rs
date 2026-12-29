@@ -46,7 +46,15 @@ pub const VERSION: &str = env!("PHOENIX_VERSION");
 pub const SITE: &str = "https://sunbird.tools/";
 /// The stable channel's assets. Every channel's URL is built from this by
 /// [`Channel::assets`]; use [`assets`] for the running install's.
-pub const ASSETS: &str = "https://assets.sunbird.tools/";
+///
+/// A fork builds its loader with `SUNBIRD_ASSETS` naming its own base URL, so
+/// its installs follow the fork (`quest/updates.sh`).
+pub const ASSETS: &str = match option_env!("SUNBIRD_ASSETS") {
+   Some(url) => url,
+   None => "https://assets.sunbird.tools/",
+};
+/// Whether this build follows a fork's site, which has the one channel.
+pub const FORK: bool = option_env!("SUNBIRD_ASSETS").is_some();
 /// The released Windows launchers. Google Safe Browsing flagged the whole site
 /// for serving them unsigned, so GitHub serves them until they are signed.
 pub const RELEASES: &str = "https://github.com/sunbird-tools/sunbird/releases/latest/download/";
@@ -104,8 +112,8 @@ impl Channel {
    #[must_use]
    pub fn assets(self) -> String {
       match self {
-         Self::Stable => ASSETS.to_owned(),
-         Self::Prerelease => format!("{ASSETS}prerelease/"),
+         Self::Prerelease if !FORK => format!("{ASSETS}prerelease/"),
+         _ => ASSETS.to_owned(),
       }
    }
 

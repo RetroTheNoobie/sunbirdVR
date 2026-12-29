@@ -108,6 +108,7 @@
 !quest/src/*.rs
 !quest/stand-in/
 !quest/stand-in/*
+!quest/updates.sh
 !quest/tests/
 !quest/tests/*.rs
 !quest/themes/

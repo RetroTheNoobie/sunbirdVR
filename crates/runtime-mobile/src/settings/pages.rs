@@ -510,7 +510,7 @@ fn channel_section() -> Option<Tree> {
       self,
       Channel,
    };
-   if !cfg!(target_os = "android") {
+   if !cfg!(target_os = "android") || update::FORK {
       return None;
    }
    let chosen = update::channel();

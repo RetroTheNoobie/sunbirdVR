@@ -212,7 +212,8 @@ if (existsSync(so)) {
   const wasm_plugins = Object.fromEntries(wasm.map((name) => [name, crc32(readFileSync(`${out}${name}.wasm`))]));
   // Last, and keyed by platform rather than file name: older launchers take the first `"loader"` and every
   // `"<loader file>": <crc>` line of this file, so the map must never repeat either.
-  const discord_loaders = discordLoaders();
+  // A build with only Android loaders (quest/updates.sh) has no desktop build to map.
+  const discord_loaders = loaders.some((name) => !name.startsWith('libphoenix-android-')) ? discordLoaders() : {};
   const plugin_versions = Object.fromEntries(Object.entries(versions).sort(([a], [b]) => a.localeCompare(b)));
   const plugin_min_discord = Object.fromEntries(Object.entries(minDiscord).sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(
