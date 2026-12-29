@@ -20,9 +20,13 @@ export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CC_aarch64_linux_android"
 export BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android="--target=${target}28 --sysroot=$llvm/sysroot"
 export LIBCLANG_PATH="${LIBCLANG_PATH:-$llvm/lib}"
 rustup target add "$target"
+built=${CARGO_TARGET_DIR:-target}/$target/release
+# sunhook-sys's build script puts the probe there, but CI's cache restores the
+# script as already run and leaves the probe out.
+[ -f "$built/libshadowhook_nothing.so" ] ||
+   cargo clean --locked --release --target "$target" -p sunhook-sys
 cargo build --locked --release --target "$target" -p phoenix-loader
 
-built=${CARGO_TARGET_DIR:-target}/$target/release
 cp "$built/libphoenix.so" web/plugins/libphoenix-android-arm64.so
 cp "$built/libshadowhook_nothing.so" web/plugins/libshadowhook_nothing-arm64.so
 node web/tools/bundle-plugins.ts
