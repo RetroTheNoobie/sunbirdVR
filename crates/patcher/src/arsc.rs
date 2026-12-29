@@ -50,7 +50,8 @@ impl<'a> Pool<'a> {
       let strings = bytes.u32(20)? as usize;
       let utf8 = flags & POOL_UTF8 != 0;
 
-      let mut raws = Vec::with_capacity(count);
+      // A damaged count can claim more strings than the chunk has offsets for.
+      let mut raws = Vec::with_capacity(count.min(chunk.len() / 4));
       for index in 0..count {
          let start = strings + bytes.u32(28 + 4 * index)? as usize;
          let mut at = start;
