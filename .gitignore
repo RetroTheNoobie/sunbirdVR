@@ -27,6 +27,8 @@
 !.github/dependabot.yml
 !.github/assets/
 !.github/assets/*.svg
+!.github/assets/quest-installer.png
+!.github/README.md
 
 !crates/
 !crates/*/

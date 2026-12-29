@@ -14,7 +14,7 @@ use crate::command;
 
 /// What this fork builds (`quest/updates.sh`), then Sunbird's own site. An app
 /// updates from the one its loader came from.
-const FORK: &str = "https://raw.githubusercontent.com/RetroTheNoobie/sunbird/quest-updates/";
+const FORK: &str = "https://raw.githubusercontent.com/RetroTheNoobie/SunbirdVR/quest-updates/";
 const SUNBIRD: &str = "https://assets.sunbird.tools/";
 const LOADER: &str = "libphoenix-android-arm64.so";
 const PROBE: &str = "libshadowhook_nothing-arm64.so";
