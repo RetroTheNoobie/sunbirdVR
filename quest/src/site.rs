@@ -1,10 +1,7 @@
 //! Sunbird's released Android loader, from the site its installers use. curl
 //! ships with Windows 10, macOS and most Linux systems.
 
-use std::{
-   collections::HashMap,
-   process::Command,
-};
+use std::collections::HashMap;
 
 use misstep::{
    OptionExt,
@@ -12,6 +9,8 @@ use misstep::{
    ensure,
 };
 use serde::Deserialize;
+
+use crate::command;
 
 /// What this fork builds (`quest/updates.sh`), then Sunbird's own site. An app
 /// updates from the one its loader came from.
@@ -38,8 +37,8 @@ struct Android {
    version_name: String,
 }
 
-fn get(site: &str, path: &str) -> misstep::Result<Vec<u8>> {
-   let output = Command::new("curl")
+pub fn get(site: &str, path: &str) -> misstep::Result<Vec<u8>> {
+   let output = command("curl")
       .args([
          "--fail",
          "--location",
@@ -60,12 +59,12 @@ fn get(site: &str, path: &str) -> misstep::Result<Vec<u8>> {
 }
 
 /// The loader and its probe, the loader checked against the site's list.
-pub fn runtime() -> misstep::Result<(Vec<u8>, Vec<u8>)> {
-   println!("Downloading Sunbird's Android runtime...");
+pub fn runtime(say: &mut dyn FnMut(&str)) -> misstep::Result<(Vec<u8>, Vec<u8>)> {
+   say("Downloading Sunbird's Android runtime...");
    let (site, version) = if let Ok(version) = get(FORK, "version.json") {
       (FORK, version)
    } else {
-      println!("note: this fork has no build yet, so the app will update from Sunbird itself");
+      say("note: this fork has no build yet, so the app will update from Sunbird itself");
       (SUNBIRD, get(SUNBIRD, "version.json")?)
    };
    let version = serde_json::from_slice::<Version>(&version)
@@ -79,23 +78,27 @@ pub fn runtime() -> misstep::Result<(Vec<u8>, Vec<u8>)> {
       crc32fast::hash(&loader) == expected,
       "the downloaded Sunbird runtime is damaged, try again"
    );
-   println!("  Sunbird {}", version.loader);
+   say(&format!("  Sunbird {}", version.loader));
    Ok((loader, get(site, &format!("plugins/{PROBE}"))?))
 }
 
 /// Says when this Discord is not the Android build Sunbird was last tested on.
-pub fn warn_untested(version_code: u32) {
+pub fn warn_untested(version_code: u32, say: &mut dyn FnMut(&str)) {
    let builds =
       get(SUNBIRD, "discord.json").and_then(|bytes| Ok(serde_json::from_slice::<Builds>(&bytes)?));
    match builds {
       Ok(Builds { android }) if android.version_code != version_code => {
-         println!(
+         say(&format!(
             "note: Sunbird was last tested on Android Discord {} ({}). This one is \
              {version_code}, so some patches may be off.",
             android.version_name, android.version_code
-         )
+         ));
       },
       Ok(_) => {},
-      Err(error) => println!("note: could not check which Discord Sunbird was tested on: {error}"),
+      Err(error) => {
+         say(&format!(
+            "note: could not check which Discord Sunbird was tested on: {error}"
+         ));
+      },
    }
 }

@@ -14,7 +14,8 @@ was tested and what was not.
 
 - A Quest and a USB-C cable that carries data
 - A Windows, macOS or Linux computer
-- An Android phone with Discord on it, to copy Discord from
+- An Android phone with Discord Alpha on it, to copy Discord from
+  ([how to join Alpha](https://support.discord.com/hc/en-us/articles/360035675191))
 
 ## 1. Turn on developer mode
 
@@ -26,6 +27,22 @@ was tested and what was not.
 
 Meta says developer mode is for development, and that other uses can lead to
 limits on the account or its suspension.
+
+## The easy way: the installer
+
+Turn on developer mode (step 1), then open `Sunbird-Quest-Installer.exe` and
+press **Start**. It says when to plug in the phone and the headset, and does
+steps 2 to 5 itself. It isn't signed, so Windows may warn about it: **More
+info**, then **Run anyway**.
+
+To make the installer from this repository (on macOS and Linux too):
+
+```sh
+cargo build --release --locked --features window --bin sunbird-quest-installer
+```
+
+It lands in `target/release`. It holds no Discord code, so you can send it to
+others, unlike the app it makes. The steps below do the same by hand.
 
 ## 2. Install adb
 
@@ -107,7 +124,7 @@ sunbird-quest build base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk 
   - A new Sunbird runtime shows a banner. Tap it, then **Install**. Android
     does not let an app replace itself without that tap, and the first time it
     also asks you to allow installs from Sunbird.
-- A new Discord: do steps 4 and 5 again. You stay signed in.
+- A new Discord: run the installer again, or steps 4 and 5. You stay signed in.
 - If a build says `this fork has no build yet`, the app follows Sunbird's own
   site instead. Build again once the fork has one. Until then don't update
   Discord inside the app, since that brings back the phone-sized window.

@@ -89,6 +89,8 @@ manifest that already names headsets is left as Discord wrote it.
   `SUNBIRD_ASSETS` set to the fork's `quest-updates` branch, so Sunbird's
   existing updater, with its checksum checks, reads that instead of Sunbird's
   site. Plugins then update without a tap, as they do on desktop.
+- `quest/src/installer.rs`: a window over the same code that waits for the phone,
+  then the headset, and fetches `adb` from Google when there is none.
 - `quest/`: the `sunbird-quest` tool and the Quest Panel theme, which is
   Discord's Quest colors moved inside Meta's limits.
 
@@ -115,6 +117,9 @@ with the few things in Discord's app that the patcher looks for.
 - On an Android 14 emulator it installed, started, and opened as a 1024 x 768 dp
   window in freeform mode. Sunbird's released runtime loaded inside it, then
   stopped because the fake has no Discord to hook.
+- The installer ran start to finish on Linux and as the Windows program in Wine,
+  with a fake `adb` playing the phone and the headset. It also fetched Google's
+  real `adb`. No real device or real Windows was involved.
 - The runtime change compiles for arm64 Android. It has not run.
 - The theme was painted into Phoenix's color tables for all four of its base
   themes and stays inside Meta's limits.
